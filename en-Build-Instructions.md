@@ -1,0 +1,52 @@
+For more instructions, see: <https://github.com/classilla/tenfourfox/wiki/HowToBuild45>
+# Prerequisites
+_I only have tried to build this version on Mac OS 10.8.5 with Xcode 4.6.3, so you might probably adapt these instructions for your system._
+### You need python 2.7.3 or later (but not python 3 or later)
+In Mac OS versions below 10.9 (Mavericks) the python version is too old.  You can update it from <https://www.python.org/downloads/mac-osx/>  
+(Recommended: <https://www.python.org/downloads/release/python-2714/>)
+### You need the SDK of Mac OS X 10.4 or 10.5 or 10.7 (in function of which Mac OS X version you are targetting)
+You can extract it from an installer of Xcode 3, (still) available here: <http://developer.apple.com/downloads/>.  
+You can also download it here: <https://github.com/phracker/MacOSX-SDKs/releases> (untested).  
+With Xcode 4 and later, you can re-create a `/Developer` directory for your convenience:   
+```
+mkdir -p /Developer/SDKs
+ln -s /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/*.sdk /Developer/SDKs/
+```   
+Install it in `/Developer/SDKs/` (create the directories if you use Xcode 4 or later)
+### You need Autoconf 213
+I used `brew install autoconf213` but `port install autoconf213` might work too.
+### You need CCache
+I used `brew install ccache`.
+### You need yasm
+Download it from `http://www.tortall.net/projects/yasm/releases/yasm-1.3.0.tar.gz` and decompresss the downloaded archive.  
+To build it `cd` to the directory where you decompressed _yasm_ and do the following:  
+```
+mkdir build   
+./configure --prefix="$(pwd)/build"   
+./make install   
+sudo cp ./build/bin/* /usr/local/bin/   
+```
+### You need a compatible C++11 compiler
+Clang works great and I think Clang 3.1 or later should be compatible (and it's possible to build and run Apple version of Clang 3.1 up to 3.4 on Leopard).  
+Building should also work with gcc 4.8.2 or later.  
+If you want GCC, try `sudo port install gcc48` (untested).   
+### You need a custom version of `strip`
+Classilla uses a version of `strip` based on the source code found in Xcode 3.2.6 (cctools 795) to Xcode 4.2 (cctools 809) and you can download it here: <http://master.dl.sourceforge.net/project/tenfourfox/tools/strip7-104fx-2.tar.gz>.   
+I had no issue with the `strip` version furnished with Xcode 4.6.3 on Mac OS 10.8.5.   
+More info on the link on top of this page.
+# Download Source (45 and up)
+You can download the full source of the ESR45.9 at <https://github.com/OlgaTPark/tenfourfox/archive/Intel.zip>.   
+# Build
+Edit the file `Intel.mozcfg` to match your configuration (explanations are inside this file) and rename it `.mozconfig`.  
+If you have installed another version of python than the version shipped with your system, modify the PATH environement variable as follows:  
+`export PATH=/usr/local/bin/:"$PATH"`   
+After, use `./mach build` and hope it'll work!   
+**NOTE:** When compiling for Mac OS X 10.4, you maybe need to copy `obj-ff-dbg/dist/bin/libmozglue.dylib` to `obj-ff-dbg/dist/lib/` due to an unknown bug!   
+**NOTE:** Building in `Debug` doesn't work.   
+# Distributing  
+If you built an Univeral binary with several architectures, the final application package could be found inside `obj-ff-dbg/**any arch**/dist/universal`.  There's no modifications to do to this application package in order to distribute it.   
+If you built a single-architecture application, you should get an `.app` package inside the `dist` subfolder of your `obj-ff-dbg`-folder.  This application is in fact a bunch of links pointing towards various files inside the `obj-ff-dbg` folder.  In order to have an application that could be redistributed, just copy it as follows:
+```
+cp -RL /path/to/built/TenFourFox.app /path/where/you/want/your/standalone/TenFourFox.app
+```
+And you're done!
