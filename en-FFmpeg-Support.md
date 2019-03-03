@@ -2,7 +2,7 @@
 It's possible to play H264 videos (mp4 and maybe QuickTime) with FFmpeg.  The following instructions will guide you in this process.   
 
 ## Prerequisites
-_Only tested on Mac OS X 10.5.8 Intel._   
+_Only tested on Mac OS X 10.5.8 Intel. — I never succeeded to run it on Mac OS X 10.4.9 Intel Server._   
 You need a version of TenFourFox (or Firefox) that was build with FFmpeg support (by adding `ac_add_options --enable-ffmpeg` to `.mozconfig`).  It's the case of TenFourFox versions released [here](https://github.com/OlgaTPark/tenfourfox/releases/)
 ### Backgroud
 Because mozilla never liked the license of H264 (and this license is incompatible with the _Mozilla Public License_), they never shipped a H264 decoder into Firefox.  
