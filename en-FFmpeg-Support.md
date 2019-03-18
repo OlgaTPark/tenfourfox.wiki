@@ -2,7 +2,7 @@
 It's possible to play H264 videos (mp4 and maybe QuickTime) with FFmpeg.  The following instructions will guide you in this process.   
 
 ## Prerequisites
-_Only tested on Mac OS X 10.5.8 Intel. — I never succeeded to run it on Mac OS X 10.4.9 Intel Server._   
+_Only tested on Mac OS X 10.5.8 Intel and on Mac OS X 10.4.9 Intel Server._   
 You need a version of TenFourFox (or Firefox) that was build with FFmpeg support (by adding `ac_add_options --enable-ffmpeg` to `.mozconfig`).  It's the case of TenFourFox versions released [here](https://github.com/OlgaTPark/tenfourfox/releases/)
 ### Backgroud
 Because mozilla never liked the license of H264 (and this license is incompatible with the _Mozilla Public License_), they never shipped a H264 decoder into Firefox.  
@@ -32,7 +32,88 @@ make install
 export PATH="$PATH":"$(pwd)/opt/bin"
 ```
 Make sure that your `PATH` environment variable points to the `yasm` executable.   
-Then you can download and decompress FFmpeg from <https://github.com/FFmpeg/FFmpeg/archive/n2.8.15.tar.gz> and `cd` to the decompressed directory.  The general `configure` and `make` commands are:
+
+Then you can download and decompress FFmpeg from <https://github.com/FFmpeg/FFmpeg/archive/n2.8.15.tar.gz> and `cd` to the decompressed directory.  
+
+If you're building on Leopard (10.5) and want to target Tiger, you need some special hacks in order to build FFmpeg libraries loadable on Tiger.  First open `libavutil/file.c` and add the following **before** all the `#include`'s:
+```C
+#define __DARWIN_UNIX03	0
+```
+Then, add to the following **after** all the `#include`'s:
+```C
+#include <time.h>
+#include <pthread.h>
+#include <poll.h>
+
+int close$UNIX2003(int fildes);
+int close$UNIX2003(int fildes)
+{
+	return close(fildes);
+}
+
+clock_t clock$UNIX2003(void);
+clock_t clock$UNIX2003(void)
+{
+	return clock();
+}
+
+extern int (*fcntl$UNIX2003)(int fildes, int cmd, ...) = fcntl;
+
+int fputs$UNIX2003(const char *restrict s, FILE *restrict stream);
+int fputs$UNIX2003(const char *restrict s, FILE *restrict stream)
+{
+	return fputs(s, stream);
+}
+
+time_t mktime$UNIX2003(struct tm *timeptr);
+time_t mktime$UNIX2003(struct tm *timeptr)
+{
+	return mktime(timeptr);
+}
+
+extern int (*open$UNIX2003)(const char *path, int oflag, ...) = open;
+
+int pthread_cond_init$UNIX2003(pthread_cond_t *restrict cond, const pthread_condattr_t *restrict attr);
+int pthread_cond_init$UNIX2003(pthread_cond_t *restrict cond, const pthread_condattr_t *restrict attr)
+{
+	return pthread_cond_init(cond, attr);
+}
+
+ssize_t read$UNIX2003(int fildes, void *buf, size_t nbyte);
+ssize_t read$UNIX2003(int fildes, void *buf, size_t nbyte)
+{
+	return read(fildes, buf, nbyte);
+}
+
+double strtod$UNIX2003(const char *restrict nptr, char **restrict endptr);
+double strtod$UNIX2003(const char *restrict nptr, char **restrict endptr)
+{
+	return strtod(nptr, endptr);
+}
+
+int poll$UNIX2003(struct pollfd fds[], nfds_t nfds, int timeout);
+int poll$UNIX2003(struct pollfd fds[], nfds_t nfds, int timeout)
+{
+	return poll(fds, nfds, timeout);
+}
+
+char *strerror$UNIX2003(int errnum);
+char *strerror$UNIX2003(int errnum)
+{
+	return strerror(errnum);
+}
+```
+Yes, this looks dirty!  After, you need to link against Tiger's libraries.  To do so, just define the following environment variable before building FFmpeg:   
+```csh
+export LDFLAGS='-L/Developer/SDKs/MacOSX10.4u.sdk/usr/lib'
+```
+and if you don't have the whole `MacOSX10.4u.sdk`, you can just link against the `libiconv` of Tiger with the following environment variable:   
+```csh
+export LDFLAGS='-weak_library /Developer/SDKs/MacOSX10.4u.sdk/usr/lib/libiconv.2.dylib'
+```
+This is required, at least for `libiconv` because, on Leopard, the version of this library is `7.0.0` and on Tiger the version number is `5.0.0`.   
+   
+For building FFmpeg, the general `configure` and `make` commands are:
 ```csh
 /configure --disable-protocols --disable-programs --disable-doc \
            --disable-static --enable-shared --disable-debug --disable-sdl \
