@@ -14,7 +14,7 @@ There's also other solutions, such as:
  - On Mac OS X 10.6 (Snow Leopard) and later, Firefox and TenSixFox both support playing H264 content with the help of a codec furnished by Cisco and which is automatically installed by Firefox/TenSixFox;   
  - On Mac OS X 10.7 (Lion) and later, Firefox and TenSixFox both support playing H264 content with the help of codecs shipped in Mac OS X by Apple;
 ## Using FFmpeg with _FFmpeg Enabler_
-In order to allow you to play H264 content into TenFourFox, I give you an utility named _FFmpeg Enabler_ that could be freely downloaded here: <https://github.com/OlgaTPark/tenfourfox/files/2897856/FFmpeg.Enabler.app.zip>    
+In order to allow you to play H264 content into TenFourFox, I give you an utility named _FFmpeg Enabler_ that could be freely downloaded here: <https://github.com/OlgaTPark/tenfourfox/releases/download/45.9-Intel/FFmpeg.Enabler.app.zip>    
 This utility runs on Mac OS X 10.4 (Tiger) and later, on (32-bits) PowerPC and 32/64-bits Intel Platforms.   
 
 On startup, _FFmpeg Enabler_ will ask you to choose the TenFourFox application on which you want to operate.  Then four options are available:
