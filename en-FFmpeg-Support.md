@@ -21,7 +21,7 @@ On startup, _FFmpeg Enabler_ will ask you to choose the TenFourFox application o
  - Launch profile manager: launches the _Profile Manager_ of TenFourFox in order to allow you to manage your profiles.  This option does not modify the TenFourFox application you selected on startup;
  - Launch with FFmpeg support: launches TenFourFox with H264 support, but only for the session that you launched.  This option does not modify the TenFourFox application you selected on startup;
  - Install FFmpeg: installs FFmpeg inside the TenFourFox application you selected on startup.  You'll be able to play H264 content without running (or requiring the presence of) FFmpeg Enabler;
- - Use this version for TenFourFoxBox: makes an alias named TenFourFoxBoxRunner inside your `Applications` folder in order to allow TenFourFoxBox to use the version of TenFourFox you selected on startup (see: [FoxBoxes Instructions](https://github.com/OlgaTPark/tenfourfox/wiki/en-FoxBoxes-Instructions));
+ - Use this version for TenFourFoxBox: makes an alias named TenFourFoxBoxRunner inside your `Applications` folder in order to allow TenFourFoxBox to use the version of TenFourFox you selected on startup (see: [FoxBoxes Instructions](https://github.com/OlgaTPark/tenfourfox/wiki/en-FoxBoxes-Instructions)).  Please notice there's no additional steps to allow FoxBoxes to play H264 content when FFmpeg is already intalled;
 ## How to build FFmpeg
 The following instructions will tell you how to build FFmpeg 2.8.15 as an Universal binary (`i386`, `x86_64` and `ppc`).   
 You need first Yasm.  Download and decompress it from <http://www.tortall.net/projects/yasm/releases/yasm-1.3.0.tar.gz> and `cd`to the decompressed directory.  Configure and build yasm with:
