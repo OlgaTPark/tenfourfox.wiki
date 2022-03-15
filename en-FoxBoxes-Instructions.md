@@ -7,9 +7,9 @@ In order to run a FoxBox on Intel, you need TenFourFoxBox version 1.0 or later.
 ### You need to download FoxBoxes
 You can dowload TenFourFoxBox here: <http://tenfourfox.com/box/TenFourFoxBox-1.0.1.dmg.zip> 
 ### You need to specify to FoxBoxes where you installed TenFourFox Intel
-To do that you need to create a symbolic link (alias) relinking to TenFourFox and named `TenFourFoxBoxRunner.app` in your `Applications` folder.  This process is describer in two possible ways below.   
+To do that you need to create a symbolic link (alias) relinking to TenFourFox and named `TenFourFoxBoxRunner.app` in your `Applications` folder.  This process is described in two possible ways below.
 #### Application way
-Go on <https://github.com/OlgaTPark/tenfourfox/wiki/en-FFmpeg-Support> and dowload the `FFmpeg Enabler` utility.  Run `FFmpeg Enabler` and choose the TenFourFox application that tyou want to use with FoxBoxes.  Then, choose the `Use this version for TenFourFoxBox` option and you're done!
+Go on <https://github.com/OlgaTPark/tenfourfox/wiki/en-FFmpeg-Support> and dowload the `FFmpeg Enabler` utility.  Run `FFmpeg Enabler` and choose the TenFourFox application that you want to use with FoxBoxes.  Then, choose the `Use this version for TenFourFoxBox` option and you're done!
    
 After that, FoxBoxes should find TenFourFox Intel correctly.
 #### Command-line way

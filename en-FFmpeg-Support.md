@@ -11,7 +11,7 @@ Fortunately, Mozilla offers a lot of ways to use a H264 codec made available by 
 Due to the behaviour of mozilla with the H264 codec, I don't know if I can ship FFmpeg into TenFourFox, that's why I offer it as a separate component.   
 
 There's also other solutions, such as:   
- - On Mac OS X 10.6 (Snow Leopard) and later, Firefox and TenSixFox both support playing H264 content with the help of a codec furnished by Cisco and which is automatically installed by Firefox/TenSixFox;   
+ - On Mac OS X 10.6 (Snow Leopard) and later, Firefox and TenSixFox both support playing H264 content with the help of a codec provided by Cisco and which is automatically installed by Firefox/TenSixFox;
  - On Mac OS X 10.7 (Lion) and later, Firefox and TenSixFox both support playing H264 content with the help of codecs shipped in Mac OS X by Apple;
 ## Using FFmpeg with _FFmpeg Enabler_
 In order to allow you to play H264 content into TenFourFox, I give you an utility named _FFmpeg Enabler_ that could be freely downloaded here: <https://github.com/OlgaTPark/tenfourfox/releases/download/45.9-Intel/FFmpeg.Enabler.app.zip>    
@@ -174,13 +174,13 @@ lipo -output "opt/lib/libavutil.$LIBAVUTIL_VERSION.dylib" -create "opt-i386/lib/
 
 echo 'Just Like That!'
 ```
-The resulting binaries are in the opt/lib folder and can be put in `TenFourFox.app/Contents/MacOS`.   
+The resulting binaries are in the `opt/lib` folder and can be put in `TenFourFox.app/Contents/MacOS`.   
 A last note: FFmpeg stores the build path and `configure` options in the generated libraries.  Make sure your files are in a path that doesn't leak sensitive information ;-).
 
 ## Which modifications were made to TenFourFox in order to run FFmpeg?
 Code change are located [here](https://github.com/OlgaTPark/tenfourfox/commit/a22d83f6b190a71386fe193ee1f3f08dc1639d39).   
 Basically Firefox uses NSPR to load FFmpeg libraries (in fact it only loads `libavcodec.dylib`).  Under 32-bit Mac OS X, NSPR uses `NSAddressOfSymbol` in order to get the adresses of the needed symbols inside FFmpeg.  Unfornately some of the required symbols are located into other libraries loaded by `libavcodec` and `NSAddressOfSymbol` doesn't extends its search to those libraries.  Fortunately, we don't have this problem with `dlsym` and code changes take in account behaviour.    
-As a extra, code changes also look for FFmpeg libraries inside the `MacOS` folder of the application package in order be able to bundle them into Firefox/TenFourFox (and that's what `FFmpeg Enabler` does).
+As an extra, code changes also look for FFmpeg libraries inside the `MacOS` folder of the application package in order be able to bundle them into Firefox/TenFourFox (and that's what `FFmpeg Enabler` does).
 
 ## Troubbleshooting
 ###### FFmpeg is not enabled
